@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard • mctier</title>
+  <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo"><img src="/assets/logo.svg" width="28" height="28" alt=""> mctier</div>
+  <nav><a href="/">Trang chủ</a> • <a href="/pages/evaluation.html">Waitlist</a> • <a href="/pages/tiers.html">Tiers</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Leaderboard</h1>
+  <div class="search">
+    <input type="text" id="q" placeholder="Tìm người chơi... (gõ để lọc)">
+    <span class="tag">Crystal</span><span class="tag">Sword</span><span class="tag">UHC</span>
+  </div>
+  <div class="grid">
+    <div class="card span6"><h3>Crystal</h3><table class="table" id="tbl-crystal"><thead><tr><th>#</th><th>Người chơi</th><th>Điểm</th><th>Tier</th></tr></thead><tbody></tbody></table></div>
+    <div class="card span6"><h3>Sword</h3><table class="table" id="tbl-sword"><thead><tr><th>#</th><th>Người chơi</th><th>Điểm</th><th>Tier</th></tr></thead><tbody></tbody></table></div>
+    <div class="card"><h3>UHC</h3><table class="table" id="tbl-uhc"><thead><tr><th>#</th><th>Người chơi</th><th>Điểm</th><th>Tier</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</main>
+<footer class="wrap">Dữ liệu đọc từ <code>/data/*.json</code> — bạn có thể cập nhật bằng GitHub Actions.</footer>
+<script>
+const boards=['crystal','sword','uhc'];
+const q=document.getElementById('q');
+function render(name,rows){
+  const tb=document.querySelector('#tbl-'+name+' tbody');
+  tb.innerHTML = rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${r.score}</td><td>${r.tier}</td></tr>`).join('');
+}
+async function loadAll(){
+  for(const b of boards){
+    const res=await fetch('/data/'+b+'.json'); const data=await res.json();
+    render(b,data);
+  }
+}
+q.addEventListener('input', async ()=>{
+  const term=q.value.toLowerCase();
+  for(const b of boards){
+    const res=await fetch('/data/'+b+'.json'); let data=await res.json();
+    if(term) data=data.filter(x=>x.name.toLowerCase().includes(term));
+    render(b,data);
+  }
+});
+loadAll();
+</script>
+</body>
+</html>

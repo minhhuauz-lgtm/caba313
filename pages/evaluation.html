@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluation Waitlist • mctier</title>
+  <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo"><img src="/assets/logo.svg" width="28" height="28" alt=""> mctier</div>
+  <nav><a href="/">Trang chủ</a> • <a href="/pages/leaderboard.html">Leaderboard</a> • <a href="/pages/tiers.html">Tiers</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Evaluation Testing Waitlist</h1>
+  <p>Danh sách này cập nhật tự động từ <b>GitHub Issues</b> có nhãn <code>waitlist</code>.</p>
+  <div class="cta">
+    <a id="btn-new" class="btn primary" target="_blank" rel="noopener">+ Gửi yêu cầu</a>
+    <span class="kbd">Repo: <code id="repo"></code></span>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-top:0">Danh sách chờ</h3>
+    <table class="table" id="tbl-wait"><thead><tr><th>#</th><th>IGN</th><th>Discord</th><th>Mode</th><th>Region</th><th>Ngày</th><th>Link</th></tr></thead><tbody></tbody></table>
+  </div>
+</main>
+<footer class="wrap">Nộp form ➜ Issue tạo tự động ➜ Action build ➜ <code>data/waitlist.json</code> ➜ Trang này hiển thị.</footer>
+<script>
+async function bootstrap(){
+  const site=await (await fetch('/config/site.json')).json();
+  const repo=site.repo || 'YOUR_USER/YOUR_REPO';
+  document.getElementById('repo').textContent=repo;
+  const issueUrl=`https://github.com/${repo}/issues/new?template=waitlist.yml`;
+  document.getElementById('btn-new').href=issueUrl;
+
+  const res=await fetch('/data/waitlist.json');
+  const rows=await res.json();
+  const tb=document.querySelector('#tbl-wait tbody');
+  tb.innerHTML = rows.map((r,i)=>`<tr>
+    <td>${i+1}</td><td>${r.ign||''}</td><td>${r.discord||''}</td>
+    <td>${r.mode||''}</td><td>${r.region||''}</td><td>${(r.createdAt||'').split('T')[0]}</td>
+    <td><a href="${r.url}" target="_blank" rel="noopener">#${r.number}</a></td>
+  </tr>`).join('');
+}
+bootstrap();
+</script>
+</body>
+</html>

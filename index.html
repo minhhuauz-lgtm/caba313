@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mctier — Tiers & Leaderboard</title>
+  <meta name="description" content="mctier — hệ thống tiers, leaderboard, waitlist (GitHub Pages + Actions).">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <img src="/assets/logo.svg" alt="mctier" width="28" height="28"> mctier
+      <span class="badge">v1.0</span>
+    </div>
+    <nav>
+      <a href="/pages/leaderboard.html">Leaderboard</a> •
+      <a href="/pages/evaluation.html">Evaluation Waitlist</a> •
+      <a href="/pages/tiers.html">Tiers</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="grid">
+    <div class="card span6">
+      <h2 style="margin:0">Hệ thống Tiers & Leaderboard</h2>
+      <p class="muted">Bộ khởi tạo hợp pháp, sao chép **chức năng** gần 1:1 nhưng dùng **tài sản gốc** (logo, text, style) để an toàn bản quyền.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/new" target="_blank" rel="noopener">Triển khai ngay</a>
+        <a class="btn" href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>
+      </div>
+    </div>
+    <div class="card span6">
+      <h3 style="margin-top:0">Các mục chính</h3>
+      <ul>
+        <li>Leaderboard (Crystal, Sword, UHC)</li>
+        <li>Evaluation Testing Waitlist (qua GitHub Issues + Actions)</li>
+        <li>Trang Tiers đọc từ config JSON</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Hướng dẫn nhanh</h3>
+      <ol>
+        <li>Fork/Upload repo này.</li>
+        <li>Bật <b>Issues</b> trong repo.</li>
+        <li>Vào <b>Settings → Pages</b>, chọn branch <b>main</b>.</li>
+        <li>Làm theo README để gán domain.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer>© <span id="year"></span> mctier</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

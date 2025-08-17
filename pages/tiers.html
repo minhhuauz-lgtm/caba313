@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiers • mctier</title>
+  <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo"><img src="/assets/logo.svg" width="28" height="28" alt=""> mctier</div>
+  <nav><a href="/">Trang chủ</a> • <a href="/pages/leaderboard.html">Leaderboard</a> • <a href="/pages/evaluation.html">Waitlist</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Tiers</h1>
+  <div id="tiers"></div>
+</main>
+<footer class="wrap">Cấu hình ở <code>/config/tiers.json</code></footer>
+<script>
+async function loadTiers(){
+  const data=await (await fetch('/config/tiers.json')).json();
+  const root=document.getElementById('tiers');
+  root.innerHTML = Object.entries(data).map(([cat,levels])=>`
+    <div class="card" style="margin-bottom:12px">
+      <h3 style="margin:0">${cat}</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+        ${levels.map(l=>`<span class="pill">${l}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+loadTiers();
+</script>
+</body>
+</html>
